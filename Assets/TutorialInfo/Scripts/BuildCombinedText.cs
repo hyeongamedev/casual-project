@@ -8,22 +8,22 @@ using TMPro;
 
 public class BuildCombinedText : MonoBehaviour
 {
-    [Header("BuffData")]
+    [Header("SkillData")]
 
-    [SerializeField] private BuffData source;          // 공통 템플릿
-    [SerializeField] private BuffData[] sources;       // 슬롯별 템플릿(선택)
+    [SerializeField] private SkillData source;          // ���� ���ø�
+    [SerializeField] private SkillData[] sources;       // ���Ժ� ���ø�(����)
 
     [Header("Spawn Settings")]
-    [SerializeField] private TextMeshProUGUI textPrefab;   // 만들 텍스트 프리팹(TMP_Text)
-    [SerializeField] private RectTransform spawnParent;    // 생성될 부모(패널/캔버스 밑)
-    [SerializeField] private int spawnCount = 3;           // 생성할 텍스트 개수(3개)
-    [SerializeField] private bool startHidden = true;   // 시작 시 숨기기
+    [SerializeField] private TextMeshProUGUI textPrefab;   // ���� �ؽ�Ʈ ������(TMP_Text)
+    [SerializeField] private RectTransform spawnParent;    // ������ �θ�(�г�/ĵ���� ��)
+    [SerializeField] private int spawnCount = 3;           // ������ �ؽ�Ʈ ����(3��)
+    [SerializeField] private bool startHidden = true;   // ���� �� �����
 
     [Header("When a text is clicked (optional)")]
-    public UnityEvent<string> onSkillChosen;               // 클릭시 스킬 문자열 콜백
+    public UnityEvent<string> onSkillChosen;               // Ŭ���� ��ų ���ڿ� �ݹ�
 
-    private ActiveBuff[] insts = new ActiveBuff[4];        // inst1~4 저장
-    private readonly List<GameObject> spawned = new();     // 생성해둔 텍스트들
+    private SkillCard[] insts = new SkillCard[4];        // inst1~4 ����
+    private readonly List<GameObject> spawned = new();     // �����ص� �ؽ�Ʈ��
 
 
     void Start()
@@ -36,19 +36,19 @@ public class BuildCombinedText : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space))
         {
 
-            GenerateMany(Mathf.Max(spawnCount, 1)); // insts 채우기
-            SpawnTexts();                             // 텍스트 생성 & 내용 채우기
+            GenerateMany(Mathf.Max(spawnCount, 1)); // insts ä���
+            SpawnTexts();                             // �ؽ�Ʈ ���� & ���� ä���
         }
     }
 
-    // --- 텍스트들 동적 생성 ---
+    // --- �ؽ�Ʈ�� ���� ���� ---
 
     void SpawnTexts()
     {
         if (!textPrefab || !spawnParent)
         {
 
-            Debug.LogWarning("BuffPreviewUI: textPrefab 또는 spawnParent가 비었습니다.");
+            Debug.LogWarning("BuffPreviewUI: textPrefab �Ǵ� spawnParent�� ������ϴ�.");
             return;
         }
 
@@ -61,12 +61,12 @@ public class BuildCombinedText : MonoBehaviour
         for (int i = 0; i < spawnCount; i++)
         {
 
-            int idx = i; // insts[idx]를 표시
+            int idx = i; // insts[idx]�� ǥ��
             var t = Instantiate(textPrefab, spawnParent);
-            t.raycastTarget = true;                   // 클릭 받기
-            t.text = GetCombinedText(idx);         // 한 줄 내용
+            t.raycastTarget = true;                   // Ŭ�� �ޱ�
+            t.text = GetCombinedText(idx);         // �� �� ����
 
-            // 클릭 핸들러 붙이기
+            // Ŭ�� �ڵ鷯 ���̱�
 
             var item = t.gameObject.AddComponent<BuffTextItem>();
             item.Init(this, idx);
@@ -76,18 +76,18 @@ public class BuildCombinedText : MonoBehaviour
     }
 
 
-    // --- 텍스트 클릭 시: 정보 반환 + 텍스트 제거 ---
+    // --- �ؽ�Ʈ Ŭ�� ��: ���� ��ȯ + �ؽ�Ʈ ���� ---
     public void OnItemClicked(GameObject item, int index)
     {
-        string info = GetCombinedText(index); // "Stat / Kind / +값 / nT"
-        onSkillChosen?.Invoke(info);            // 필요하면 인스펙터에서 이벤트로 받기
+        string info = GetCombinedText(index); // "Stat / Kind / +�� / nT"
+        onSkillChosen?.Invoke(info);            // �ʿ��ϸ� �ν����Ϳ��� �̺�Ʈ�� �ޱ�
 
         Debug.Log($"[Selected] {info}");
         if (item) Destroy(item);
     }
 
 
-    string FormatBuff(ActiveBuff b)
+    string FormatBuff(SkillCard b)
     {
         if (b == null) return "";
         string valueStr = (b.modKind == ModKind.Add)
@@ -100,7 +100,7 @@ public class BuildCombinedText : MonoBehaviour
     {
         if (indices == null || indices.Length == 0)
 
-            indices = new int[] { 0, 1, 2, 3 }; // 기본: 전부
+            indices = new int[] { 0, 1, 2, 3 }; // �⺻: ����
 
 
         var parts = new List<string>();
@@ -116,7 +116,7 @@ public class BuildCombinedText : MonoBehaviour
 
     void GenerateMany(int n)
     {
-        if (insts == null || insts.Length < 4) insts = new ActiveBuff[4];
+        if (insts == null || insts.Length < 4) insts = new SkillCard[4];
         for (int i = 0; i < n && i < insts.Length; i++)
         {
             var src = (sources != null && i < sources.Length && sources[i] != null)

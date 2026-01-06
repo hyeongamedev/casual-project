@@ -10,14 +10,22 @@ public class PlayerManager : MonoBehaviour
 
     void Awake()
     {
+        // 중복 인스턴스 체크를 먼저 수행
+        if (Instance != null && Instance != this)
+        {
+            Debug.LogWarning($"[PlayerManager] 중복 인스턴스 감지. 기존 인스턴스 유지. (새 인스턴스: {gameObject.name}, 기존 인스턴스: {Instance.gameObject.name})");
+            // 컴포넌트만 비활성화하고 파괴 (같은 GameObject에 다른 싱글톤이 있을 수 있음)
+            enabled = false;
+            Destroy(this);
+            return;
+        }
+
+        // 인스턴스 설정
         if (Instance == null)
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
+            Debug.Log($"[PlayerManager] PlayerManager 인스턴스 초기화 완료 (GameObject: {gameObject.name})");
         }
     }
 
@@ -60,8 +68,31 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 현재 코스트 반환
+    /// </summary>
     public int GetCurrentCost()
     {
         return currentCost;
+    }
+
+    /// <summary>
+    /// 코스트 초기화 (게임 재시작 시 사용)
+    /// </summary>
+    public void ResetCost()
+    {
+        currentCost = 0;
+        UpdateCostUI();
+        Debug.Log("[PlayerManager] 코스트 초기화 완료");
+    }
+
+    void OnDestroy()
+    {
+        // 씬 전환 시 Instance를 null로 설정
+        if (Instance == this)
+        {
+            Instance = null;
+            Debug.Log("[PlayerManager] PlayerManager 인스턴스 해제");
+        }
     }
 }

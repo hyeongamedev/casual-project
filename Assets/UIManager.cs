@@ -2,12 +2,15 @@ using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
-    public DeckManager deckManager;
+    public SkillManager skillManager;
 
     void Start()
     {
         // 덱 꽉 참 이벤트 구독
-        deckManager.OnDeckFull += ShowDeckFullMessage;
+        if (skillManager != null)
+        {
+            skillManager.OnDeckFull += ShowDeckFullMessage;
+        }
     }
 
     void ShowDeckFullMessage()

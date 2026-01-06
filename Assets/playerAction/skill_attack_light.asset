@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d967cc4c3b9b864e9bab64ef5a4d3af, type: 3}
+  m_Name: skill_attack_light
+  m_EditorClassIdentifier: 
+  id: 1
+  skillName: 
+  description: 
+  cardType: 1
+  targetStat: 0
+  modKind: 0
+  minDuration: 1
+  maxDuration: 1
+  minEffect: 25
+  maxEffect: 35
+  minCost: 1
+  maxCost: 1
+  icon: {fileID: 21300000, guid: 2ced84927ddcaf94db29d03c15248ae5, type: 3}
+  buffColor: {r: 1, g: 0.2, b: 0.2, a: 1}

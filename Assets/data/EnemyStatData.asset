@@ -14,14 +14,80 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemies:
   - name: Slime
-    maxHP: 30
-    attack: 5
-    defense: 1
-  - name: Orc
+    maxHP: 150
+    attack: 12
+    defense: 2
+    sprite: {fileID: 21300000, guid: 34357c72efb8d8c489239560674607eb, type: 3}
+    description: 
+  - name: Wild Rabbit
     maxHP: 120
-    attack: 20
-    defense: 10
+    attack: 15
+    defense: 1
+    sprite: {fileID: 21300000, guid: 6817207e1e48bd343ba1ade5fdc02520, type: 3}
+    description: 
+  - name: Poison Mushroom
+    maxHP: 180
+    attack: 10
+    defense: 3
+    sprite: {fileID: 21300000, guid: b7d20e884c680cc469fe241a1db0c25b, type: 3}
+    description: 
+  - name: Goblin Scout
+    maxHP: 300
+    attack: 18
+    defense: 5
+    sprite: {fileID: 21300000, guid: e50ddf4d5916dbf4cb6aaa01be5d52f6, type: 3}
+    description: 
+  - name: Forest Wolf
+    maxHP: 350
+    attack: 22
+    defense: 4
+    sprite: {fileID: 21300000, guid: 89fcddeb9fedaef4c8c5dec20a286bc3, type: 3}
+    description: 
+  - name: Bombardier
+    maxHP: 500
+    attack: 28
+    defense: 8
+    sprite: {fileID: 21300000, guid: bfdeba85d29ead04ea11ac0b78768d73, type: 3}
+    description: 
+  - name: Wild Boar
+    maxHP: 600
+    attack: 25
+    defense: 12
+    sprite: {fileID: 21300000, guid: 9c8552f21141de540bb6f15eefb85583, type: 3}
+    description: 
+  - name: Forest Wolf
+    maxHP: 450
+    attack: 32
+    defense: 6
+    sprite: {fileID: 21300000, guid: 89fcddeb9fedaef4c8c5dec20a286bc3, type: 3}
+    description: 
+  - name: Raging Bear
+    maxHP: 900
+    attack: 38
+    defense: 15
+    sprite: {fileID: 21300000, guid: 67ed6387f6f419f46ae975667d92484f, type: 3}
+    description: 
+  - name: Goblin Chief
+    maxHP: 850
+    attack: 42
+    defense: 18
+    sprite: {fileID: 21300000, guid: 3a763e228fb904042ba518f8669b9217, type: 3}
+    description: 
+  - name: Golem
+    maxHP: 1400
+    attack: 48
+    defense: 25
+    sprite: {fileID: 21300000, guid: d1e7062a05db0614aa57a877256ff4b3, type: 3}
+    description: 
+  - name: Fallen Priest
+    maxHP: 1300
+    attack: 52
+    defense: 22
+    sprite: {fileID: 21300000, guid: 7edced3122aacc845beb214edf5dc078, type: 3}
+    description: 
   - name: Dragon
-    maxHP: 1000
-    attack: 100
-    defense: 50
+    maxHP: 2500
+    attack: 65
+    defense: 35
+    sprite: {fileID: 21300000, guid: 536e6c697316774418fe58959907da25, type: 3}
+    description: 

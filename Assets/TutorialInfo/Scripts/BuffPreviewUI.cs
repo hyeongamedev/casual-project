@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class BuffPreviewUI : MonoBehaviour
 {
-    [Header("공통 BuffData (아래 sources가 비어있으면 이걸로 4개 생성)")]
-    [SerializeField] private BuffData source;
+    [Header("공통 SkillData (아래 sources가 비어있으면 이걸로 4개 생성)")]
+    [SerializeField] private SkillData source;
 
-    [Header("슬롯별 BuffData (선택, 크기 4로 두고 각자 다른 템플릿 쓰고 싶을 때)")]
-    [SerializeField] private BuffData[] sources; // 비워두면 source 사용
+    [Header("슬롯별 SkillData (선택, 크기 4로 두고 각자 다른 템플릿 쓰고 싶을 때)")]
+    [SerializeField] private SkillData[] sources; // 비워두면 source 사용
 
     [Header("출력 TMP 텍스트들")]
     [SerializeField] private TMP_Text Text1;
@@ -17,7 +17,7 @@ public class BuffPreviewUI : MonoBehaviour
     [SerializeField] private TMP_Text Text4;
 
     // inst1~inst4를 담아둘 곳
-    private ActiveBuff[] insts = new ActiveBuff[4];
+    private SkillCard[] insts = new SkillCard[4];
     private int current = 0; // 지금 화면에 보여줄 인덱스(0~3)
 
     private void Update()
@@ -33,7 +33,7 @@ public class BuffPreviewUI : MonoBehaviour
         }
 
 
-        string FormatBuff(ActiveBuff b)
+        string FormatBuff(SkillCard b)
         {
             if (b == null) return "";
             string valueStr = (b.modKind == ModKind.Add)
@@ -83,6 +83,6 @@ public class BuffPreviewUI : MonoBehaviour
     }
 
     // 필요하면 외부에서 inst1~4 꺼내 쓰기
-    public ActiveBuff GetInst(int i) =>
+    public SkillCard GetInst(int i) =>
         (i >= 0 && i < insts.Length) ? insts[i] : null;
 }

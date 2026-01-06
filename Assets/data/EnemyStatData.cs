@@ -8,6 +8,11 @@ public class EnemyStat
     public float maxHP;
     public float attack;
     public float defense;
+    
+    [Header("Visual")]
+    public Sprite sprite;              // 몬스터 이미지/스프라이트
+    [TextArea(2, 4)]
+    public string description;          // 몬스터 설명 텍스트 (옵션)
 }
 
 [CreateAssetMenu(fileName = "EnemyStatData", menuName = "Game/Enemy Stat Data")]

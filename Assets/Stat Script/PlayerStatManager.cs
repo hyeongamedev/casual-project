@@ -5,6 +5,8 @@ using System;
 
 public class PlayerStatManager : MonoBehaviour
 {
+    public static PlayerStatManager Instance;
+
     [Header("Templates")]
     [SerializeField] private PlayerStatData statData;     // SO에서 기본값을 가져옴
 
@@ -22,20 +24,49 @@ public class PlayerStatManager : MonoBehaviour
     // ---- 초기화 ----
     private void Awake()
     {
+        // 중복 인스턴스 체크를 먼저 수행
+        if (Instance != null && Instance != this)
+        {
+            Debug.LogWarning($"[PlayerStatManager] 중복 인스턴스 감지. 기존 인스턴스 유지. (새 인스턴스: {gameObject.name}, 기존 인스턴스: {Instance.gameObject.name})");
+            // 컴포넌트만 비활성화하고 파괴 (같은 GameObject에 다른 싱글톤이 있을 수 있음)
+            enabled = false;
+            Destroy(this);
+            return;
+        }
+
+        // 싱글톤 패턴
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+            Debug.Log($"[PlayerStatManager] PlayerStatManager 인스턴스 초기화 완료 (GameObject: {gameObject.name})");
+        }
+
         if (statData == null)
         {
             Debug.LogWarning("[PlayerStatManager] StatData가 비어있습니다.");
         }
+        
         // 시작 시 현재 HP = 최대 HP
         CurrentHP = GetMaxHP();
         NotifyHPChanged();
+        
+        Debug.Log($"[PlayerStatManager] 초기화 완료. HP: {CurrentHP}/{GetMaxHP()}");
     }
 
     // ---- 공개 API: 현재 최종 스탯 조회 ----
     public float GetMaxHP()
     {
         float baseVal = statData != null ? statData.baseMaxHP : 100f;
-        return Buffs.GetModifiedStat(StatType.HP, baseVal);
+        float maxHP = Buffs.GetModifiedStat(StatType.HP, baseVal);
+        
+        // MaxHP가 증가했을 때 CurrentHP가 MaxHP를 초과하지 않도록 조정
+        if (CurrentHP > maxHP)
+        {
+            CurrentHP = maxHP;
+        }
+        
+        return maxHP;
     }
 
     public float GetAttack()
@@ -70,6 +101,8 @@ public class PlayerStatManager : MonoBehaviour
         // 체력 갱신
         float maxHP = GetMaxHP();
         CurrentHP = Mathf.Clamp(CurrentHP - finalDelta, 0f, maxHP);//최소 최대값 고정
+        
+        // UI 업데이트 (이벤트 발생)
         NotifyHPChanged();
 
         // 사망 체크
@@ -88,6 +121,16 @@ public class PlayerStatManager : MonoBehaviour
         OnHealthChanged?.Invoke(CurrentHP, GetMaxHP());
     }
 
+    /// <summary>
+    /// 현재 HP 값을 문자열로 반환 (디버그용)
+    /// </summary>
+    public string GetHPString()
+    {
+        float maxHP = GetMaxHP();
+        float hpPercent = maxHP > 0 ? (CurrentHP / maxHP) * 100f : 0f;
+        return $"HP: {CurrentHP:F1}/{maxHP:F1} ({hpPercent:F1}%)";
+    }
+
 #if UNITY_EDITOR
     // 디버그용 버튼이 필요하면 Odin/EditorGUILayout 등으로 확장 가능
     [ContextMenu("Debug: Take 10 Damage")]
@@ -96,4 +139,14 @@ public class PlayerStatManager : MonoBehaviour
     [ContextMenu("Debug: Heal 10")]
     private void DebugHeal10() => ApplyHealthDelta(-10f);
 #endif
+
+    void OnDestroy()
+    {
+        // 씬 전환 시 Instance를 null로 설정
+        if (Instance == this)
+        {
+            Instance = null;
+            Debug.Log("[PlayerStatManager] PlayerStatManager 인스턴스 해제");
+        }
+    }
 }

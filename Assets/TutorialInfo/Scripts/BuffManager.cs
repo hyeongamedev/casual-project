@@ -3,9 +3,9 @@ using System.Collections.Generic;
 
 public class BuffManager
 {
-    public readonly List<ActiveBuff> activeBuffs = new();
+    public readonly List<SkillCard> activeBuffs = new();
 
-    public void Add(ActiveBuff b) => activeBuffs.Add(b);
+    public void Add(SkillCard b) => activeBuffs.Add(b);
 
     /// <summary>
     /// baseValue에 현재 활성 버프(해당 스탯)를 모두 반영해 최종값 반환
